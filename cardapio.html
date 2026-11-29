@@ -759,13 +759,13 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   function px(id) { return PX + id + PQ + id + PS; }
 
   var IMG = {
-    promo:   px('6068717'),   // pizza + coca-cola (ideal para combos)
-    calb:    px('31094832'),  // calabresa / pepperoni com cebola
-    nap:     px('29121112'),  // pizza napolitana gourmet (4 queijos / marguerita)
-    cxup:    px('6223186'),   // close-up pizza (portuguesa / mista)
-    artisan: px('5056623'),   // pizza artesanal em cozinha (frutos do mar / filé)
-    doce:    px('31094828'),  // pizza de chocolate (todas as doces)
-    beb:     px('4113632')    // lata de coca-cola com copo gelado
+    mexicana:   'assets/images/pizza_mexicana.jpg',
+    mussarela:  'assets/images/pizza_mussarela.jpg',
+    calb_frango:'assets/images/pizza_metade_calabresa_frango_com_catupiry.jpg',
+    port_calb:  'assets/images/pizza_metade_portuguesa_metade_calabresa.jpg',
+    artisan:    px('5056623'),   // frutos do mar / camarão / filé (sem foto própria)
+    doce:       px('31094828'),  // pizzas doces
+    beb:        px('4113632')    // bebidas
   };
 
   /* ================================================================
@@ -783,53 +783,53 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   var MENU = [
     // --- PROMOÇÕES E COMBOS ---
     { id: 'promo-musca', name: 'Muçarela + Guaraná 1L', cat: 'promocao', badge: 'top',
-      img: IMG.promo,
+      img: IMG.mussarela,
       desc: 'Pizza de muçarela com massa napolitana de longa fermentação + Guaraná Antarctica 1L gelado.',
       price: 69.00 },
     { id: 'promo-calb', name: 'Calabresa + Guaraná 1L', cat: 'promocao', badge: null,
-      img: IMG.promo,
+      img: IMG.calb_frango,
       desc: 'Pizza de calabresa com molho de tomate, muçarela e orégano + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'promo-mista', name: 'Mista + Guaraná 1L', cat: 'promocao', badge: null,
-      img: IMG.promo,
+      img: IMG.port_calb,
       desc: 'Pizza mista (muçarela, presunto, calabresa, orégano) + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'promo-pres', name: 'Presunto + Guaraná 1L', cat: 'promocao', badge: null,
-      img: IMG.promo,
+      img: IMG.mussarela,
       desc: 'Pizza de presunto com molho especial, muçarela e orégano + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'combo-duplo', name: 'Combo Duplo', cat: 'promocao', badge: null,
-      img: IMG.calb,
+      img: IMG.calb_frango,
       desc: '2 pizzas grandes (Calabresa + Muçarela) + 1 Guaraná Antarctica 1L. Perfeito pra dividir!',
       price: 92.00 },
     { id: 'combo-mega', name: 'Mega Combo (5 Pizzas)', cat: 'promocao', badge: null,
-      img: IMG.calb,
+      img: IMG.port_calb,
       desc: '4 pizzas grandes salgadas (Calabresa, Muçarela, Frango, Mexicana) + 1 pizza de Chocolate (pequena) + 2 Guaraná 1L. A festa completa!',
       price: 199.00 },
 
     // --- PIZZAS SALGADAS (Grande 8 fatias / Quadrada 16 fatias) ---
     { id: 'mista', name: 'Mista', cat: 'salgada', badge: null,
-      img: IMG.cxup,
+      img: IMG.port_calb,
       desc: 'Molho especial, muçarela, presunto, calabresa e orégano.',
       sizes: { G: 69.00, Q: 79.00 } },
     { id: 'calabresa', name: 'Calabresa', cat: 'salgada', badge: 'top',
-      img: IMG.calb,
+      img: IMG.calb_frango,
       desc: 'Molho especial, calabresa artesanal, muçarela, cebola e orégano.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'quatro-queijos', name: 'Quatro Queijos', cat: 'salgada', badge: 'top',
-      img: IMG.nap,
+      img: IMG.mussarela,
       desc: 'Molho especial, muçarela, provolone, parmesão, Catupiry e orégano.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'mexicana', name: 'Mexicana', cat: 'salgada', badge: null,
-      img: IMG.calb,
+      img: IMG.mexicana,
       desc: 'Molho especial, muçarela, calabresa picada, cebola e pimenta calabresa.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'portuguesa', name: 'Portuguesa', cat: 'salgada', badge: null,
-      img: IMG.cxup,
+      img: IMG.port_calb,
       desc: 'Molho especial, muçarela, presunto, ovos, cebola, azeitona e ervilha.',
       sizes: { G: 78.00, Q: 79.00 } },
     { id: 'marguerita', name: 'Marguerita Especial', cat: 'salgada', badge: null,
-      img: IMG.nap,
+      img: IMG.mussarela,
       desc: 'Molho especial, muçarela, tomate cereja, manjericão e orégano.',
       sizes: { G: 78.00, Q: 79.00 } },
     { id: 'paraense', name: 'Paraense', cat: 'salgada', badge: 'new',
@@ -849,7 +849,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
       desc: 'Molho especial, muçarela, camarão rosa com jambu, charque e orégano. Uma viagem ao Marajó!',
       price: 119.00 },
     { id: 'paulistana', name: 'Paulistana Especial', cat: 'salgada', badge: 'top',
-      img: IMG.calb,
+      img: IMG.calb_frango,
       desc: 'Molho especial da casa, muçarela, calabresa artesanal com borda de Catupiry. Nosso carro-chefe!',
       price: 129.00 },
 
