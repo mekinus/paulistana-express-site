@@ -104,6 +104,15 @@
 }
 .cd-card:hover .cd-card__img img { transform: scale(1.07); }
 
+/* Crossfade — cards com múltiplas fotos (ex: Combo Duplo) */
+.cd-card__img--cf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cd-card__img--cf img:last-child { animation: cf-top 4s ease-in-out infinite; }
+@keyframes cf-top {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+
 /* Badge sobreposto na foto */
 .cd-card__badge {
   position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -761,6 +770,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   var IMG = {
     mexicana:   'assets/images/pizza_mexicana.jpg',
     mussarela:  'assets/images/pizza_mussarela.jpg',
+    calabresa:  'assets/images/pizza_calabresa.jpg',
     calb_frango:'assets/images/pizza_metade_calabresa_frango_com_catupiry.jpg',
     port_calb:  'assets/images/pizza_metade_portuguesa_metade_calabresa.jpg',
     artisan:    px('5056623'),   // frutos do mar / camarão / filé (sem foto própria)
@@ -799,7 +809,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
       desc: 'Pizza de presunto com molho especial, muçarela e orégano + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'combo-duplo', name: 'Combo Duplo', cat: 'promocao', badge: null,
-      img: IMG.calb_frango,
+      imgs: [IMG.calabresa, IMG.mussarela],
       desc: '2 pizzas grandes (Calabresa + Muçarela) + 1 Guaraná Antarctica 1L. Perfeito pra dividir!',
       price: 92.00 },
     { id: 'combo-mega', name: 'Mega Combo (5 Pizzas)', cat: 'promocao', badge: null,
@@ -813,7 +823,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
       desc: 'Molho especial, muçarela, presunto, calabresa e orégano.',
       sizes: { G: 69.00, Q: 79.00 } },
     { id: 'calabresa', name: 'Calabresa', cat: 'salgada', badge: 'top',
-      img: IMG.calb_frango,
+      img: IMG.calabresa,
       desc: 'Molho especial, calabresa artesanal, muçarela, cebola e orégano.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'quatro-queijos', name: 'Quatro Queijos', cat: 'salgada', badge: 'top',
@@ -1398,11 +1408,18 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     var badge = item.badge === 'top' ? '<span class="cd-card__badge cd-card__badge--top">🔥 Mais pedido</span>' :
                 item.badge === 'new' ? '<span class="cd-card__badge cd-card__badge--new">Novo</span>' : '';
 
-    var imgHtml = item.img
-      ? '<div class="cd-card__img">' + badge +
-          '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />' +
-        '</div>'
-      : '';
+    var imgHtml = '';
+    if (item.imgs) {
+      imgHtml = '<div class="cd-card__img cd-card__img--cf">' + badge +
+        item.imgs.map(function(src) {
+          return '<img src="' + src + '" alt="' + item.name + '" loading="lazy" decoding="async" />';
+        }).join('') +
+      '</div>';
+    } else if (item.img) {
+      imgHtml = '<div class="cd-card__img">' + badge +
+        '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />' +
+      '</div>';
+    }
     var inlineBadge = item.img ? '' : badge;
 
     var body = '<div class="cd-card__body">' + inlineBadge +
