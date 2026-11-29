@@ -11,6 +11,10 @@
 <link rel="apple-touch-icon" href="assets/images/logo.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1398213298856924');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Cardápio Paulistana Express',content_category:'Menu'});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1398213298856924&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 <link rel="stylesheet" href="assets/css/styles.css" />
 <style>
 /* ================================================================
@@ -798,6 +802,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     renderCartUI();
     updateFab();
     showToast(name + (size ? ' (' + SIZE_LABELS[size] + ')' : '') + ' adicionado!');
+    if (typeof fbq !== 'undefined') fbq('track', 'AddToCart', { content_name: name, value: price, currency: 'BRL' });
   }
 
   function changeQty(key, delta) {
@@ -935,6 +940,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     checkoutModal.classList.add('is-open');
     overlayEl.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (typeof fbq !== 'undefined') fbq('track', 'InitiateCheckout', { value: cartTotal(), currency: 'BRL', num_items: cartQtyTotal() });
   }
   function closeCheckout() {
     checkoutModal.classList.remove('is-open');
@@ -1029,6 +1035,9 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
 
     var msg = lines.join('\n');
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+    /* Evento de conversão — pedido enviado */
+    if (typeof fbq !== 'undefined') fbq('track', 'Lead', { value: cartTotal(), currency: 'BRL', content_name: 'Pedido via WhatsApp', num_items: cartQtyTotal() });
 
     /* Abre WhatsApp */
     window.open(url, '_blank', 'noopener');
