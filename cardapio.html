@@ -80,26 +80,42 @@
   gap: 16px;
 }
 
-/* --- Card de produto --- */
+/* --- Card de produto — foto-first (LA-inspired) --- */
 .cd-card {
   background: #fff; border-radius: var(--radius-lg); overflow: hidden;
-  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(19,17,21,.08), 0 1px 2px rgba(19,17,21,.06);
   display: flex; flex-direction: column;
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
-.cd-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-.cd-card__body { padding: 18px 18px 14px; flex: 1; }
+.cd-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(19,17,21,.14), 0 4px 12px rgba(19,17,21,.08); }
+
+/* Foto */
+.cd-card__img {
+  position: relative; height: 210px; overflow: hidden; background: var(--graphite-100);
+  flex-shrink: 0;
+}
+.cd-card__img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s var(--ease-out);
+}
+.cd-card:hover .cd-card__img img { transform: scale(1.07); }
+
+/* Badge sobreposto na foto */
 .cd-card__badge {
-  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .1em;
-  text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-size: 10px; font-weight: 900; letter-spacing: .08em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
 }
-.cd-card__badge--new { background: var(--red-50); color: var(--red-600); }
-.cd-card__badge--top { background: var(--gold-100); color: var(--gold-700); }
+.cd-card__badge--new { background: rgba(225,27,26,.92); color: #fff; }
+.cd-card__badge--top { background: rgba(255,194,26,.95); color: #3a2800; }
+
+.cd-card__body { padding: 16px 18px 12px; flex: 1; }
 .cd-card__name {
-  font-family: var(--font-display); font-weight: 800; font-size: 17px;
-  color: var(--graphite-900); margin: 0 0 6px; letter-spacing: -.01em; line-height: 1.25;
+  font-family: var(--font-display); font-weight: 900; font-size: 16px;
+  color: var(--graphite-900); margin: 0 0 5px; letter-spacing: -.01em; line-height: 1.25;
 }
-.cd-card__desc { font-size: 13.5px; color: var(--fg-2); line-height: 1.5; margin: 0; }
+.cd-card__desc { font-size: 12.5px; color: var(--fg-2); line-height: 1.5; margin: 0; }
 
 /* Tamanhos (pizzas) */
 .cd-card__sizes {
@@ -615,89 +631,129 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   var WA_NUMBER = '5591991542323';
   var DELIVERY_FEE = 0; // 0 = "a combinar"
 
+  /* ----------------------------------------------------------------
+     FOTOS — Pexels CDN (livres para uso comercial)
+     ---------------------------------------------------------------- */
+  var PX = 'https://images.pexels.com/photos/';
+  var PQ = '/pexels-photo-';
+  var PS = '.jpeg?auto=compress&cs=tinysrgb&w=640';
+  function px(id) { return PX + id + PQ + id + PS; }
+
+  var IMG = {
+    promo:   px('6068717'),   // pizza + coca-cola (ideal para combos)
+    calb:    px('31094832'),  // calabresa / pepperoni com cebola
+    nap:     px('29121112'),  // pizza napolitana gourmet (4 queijos / marguerita)
+    cxup:    px('6223186'),   // close-up pizza (portuguesa / mista)
+    artisan: px('5056623'),   // pizza artesanal em cozinha (frutos do mar / filé)
+    doce:    px('31094828'),  // pizza de chocolate (todas as doces)
+    beb:     px('4113632')    // lata de coca-cola com copo gelado
+  };
+
   /* ================================================================
      CARDÁPIO — EDITE AQUI os produtos
      Estrutura:
-       id        : identificador único (texto, sem espaços)
-       name      : nome exibido
-       desc      : descrição curta (ingredientes principais)
-       cat       : 'tradicional' | 'especial' | 'bebida' | 'sobremesa'
-       badge     : 'top' | 'new' | null
-       sizes     : { M: preço, G: preço }  — para pizzas
-       price     : número                   — para itens sem tamanho
+       id    : identificador único (texto, sem espaços)
+       name  : nome exibido
+       desc  : descrição curta (ingredientes principais)
+       cat   : 'promocao' | 'salgada' | 'doce' | 'bebida'
+       badge : 'top' | 'new' | null
+       img   : URL da foto (use IMG.chave ou URL direta)
+       sizes : { G: preço, Q: preço }  — para pizzas com tamanho
+       price : número                   — para itens sem tamanho
      ================================================================ */
   var MENU = [
     // --- PROMOÇÕES E COMBOS ---
     { id: 'promo-musca', name: 'Muçarela + Guaraná 1L', cat: 'promocao', badge: 'top',
+      img: IMG.promo,
       desc: 'Pizza de muçarela com massa napolitana de longa fermentação + Guaraná Antarctica 1L gelado.',
       price: 69.00 },
     { id: 'promo-calb', name: 'Calabresa + Guaraná 1L', cat: 'promocao', badge: null,
+      img: IMG.promo,
       desc: 'Pizza de calabresa com molho de tomate, muçarela e orégano + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'promo-mista', name: 'Mista + Guaraná 1L', cat: 'promocao', badge: null,
+      img: IMG.promo,
       desc: 'Pizza mista (muçarela, presunto, calabresa, orégano) + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'promo-pres', name: 'Presunto + Guaraná 1L', cat: 'promocao', badge: null,
+      img: IMG.promo,
       desc: 'Pizza de presunto com molho especial, muçarela e orégano + Guaraná Antarctica 1L gelado.',
       price: 78.00 },
     { id: 'combo-duplo', name: 'Combo Duplo', cat: 'promocao', badge: null,
+      img: IMG.calb,
       desc: '2 pizzas grandes (Calabresa + Muçarela) + 1 Guaraná Antarctica 1L. Perfeito pra dividir!',
       price: 92.00 },
     { id: 'combo-mega', name: 'Mega Combo (5 Pizzas)', cat: 'promocao', badge: null,
+      img: IMG.calb,
       desc: '4 pizzas grandes salgadas (Calabresa, Muçarela, Frango, Mexicana) + 1 pizza de Chocolate (pequena) + 2 Guaraná 1L. A festa completa!',
       price: 199.00 },
 
     // --- PIZZAS SALGADAS (Grande 8 fatias / Quadrada 16 fatias) ---
     { id: 'mista', name: 'Mista', cat: 'salgada', badge: null,
+      img: IMG.cxup,
       desc: 'Molho especial, muçarela, presunto, calabresa e orégano.',
       sizes: { G: 69.00, Q: 79.00 } },
     { id: 'calabresa', name: 'Calabresa', cat: 'salgada', badge: 'top',
+      img: IMG.calb,
       desc: 'Molho especial, calabresa artesanal, muçarela, cebola e orégano.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'quatro-queijos', name: 'Quatro Queijos', cat: 'salgada', badge: 'top',
+      img: IMG.nap,
       desc: 'Molho especial, muçarela, provolone, parmesão, Catupiry e orégano.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'mexicana', name: 'Mexicana', cat: 'salgada', badge: null,
+      img: IMG.calb,
       desc: 'Molho especial, muçarela, calabresa picada, cebola e pimenta calabresa.',
       sizes: { G: 79.00, Q: 79.00 } },
     { id: 'portuguesa', name: 'Portuguesa', cat: 'salgada', badge: null,
+      img: IMG.cxup,
       desc: 'Molho especial, muçarela, presunto, ovos, cebola, azeitona e ervilha.',
       sizes: { G: 78.00, Q: 79.00 } },
     { id: 'marguerita', name: 'Marguerita Especial', cat: 'salgada', badge: null,
+      img: IMG.nap,
       desc: 'Molho especial, muçarela, tomate cereja, manjericão e orégano.',
       sizes: { G: 78.00, Q: 79.00 } },
     { id: 'paraense', name: 'Paraense', cat: 'salgada', badge: 'new',
+      img: IMG.artisan,
       desc: 'Molho especial, muçarela, camarão rosa, jambu no tucupi e orégano. Sabor da Amazônia!',
       price: 108.00 },
     { id: 'file', name: 'Filé', cat: 'salgada', badge: null,
+      img: IMG.artisan,
       desc: 'Molho especial, muçarela, filé bovino, fios de Catupiry e orégano.',
       price: 109.00 },
     { id: 'camarao-rosa', name: 'Camarão Rosa', cat: 'salgada', badge: null,
+      img: IMG.artisan,
       desc: 'Molho especial, muçarela, camarão rosa, Catupiry e orégano.',
       price: 118.00 },
     { id: 'marajoara', name: 'Marajoara', cat: 'salgada', badge: null,
+      img: IMG.artisan,
       desc: 'Molho especial, muçarela, camarão rosa com jambu, charque e orégano. Uma viagem ao Marajó!',
       price: 119.00 },
     { id: 'paulistana', name: 'Paulistana Especial', cat: 'salgada', badge: 'top',
+      img: IMG.calb,
       desc: 'Molho especial da casa, muçarela, calabresa artesanal com borda de Catupiry. Nosso carro-chefe!',
       price: 129.00 },
 
     // --- PIZZAS DOCES (Grande 8 fatias) ---
     { id: 'choc-morango', name: 'Chocolate com Morango', cat: 'doce', badge: null,
+      img: IMG.doce,
       desc: 'Nutella cremosa com morangos frescos sobre massa napolitana de longa fermentação.', price: 69.00 },
     { id: 'romeu-julieta', name: 'Romeu e Julieta', cat: 'doce', badge: null,
+      img: IMG.doce,
       desc: 'Suavidade do queijo com sabor marcante da goiabada. Equilíbrio perfeito entre doce e salgado.', price: 69.00 },
     { id: 'brigadeiro-marsh', name: 'Brigadeiro com Marshmallow', cat: 'doce', badge: null,
+      img: IMG.doce,
       desc: 'Brigadeiro cremoso unido à textura macia dos Marshmallows Fini.', price: 69.00 },
     { id: 'mam', name: 'M&M', cat: 'doce', badge: null,
+      img: IMG.doce,
       desc: 'Base de chocolate cremoso coberta com os icônicos e crocantes M&Ms.', price: 69.00 },
 
     // --- BEBIDAS ---
-    { id: 'coca-2l',       name: 'Coca-Cola Original 2L',  cat: 'bebida', badge: null, desc: 'Garrafa 2L.', price: 17.99 },
-    { id: 'coca-zero-2l',  name: 'Coca-Cola Zero 2L',      cat: 'bebida', badge: null, desc: 'Sem açúcar. Garrafa 2L.', price: 17.99 },
-    { id: 'coca-15',       name: 'Coca-Cola Original 1,5L', cat: 'bebida', badge: null, desc: 'Garrafa 1,5L.', price: 14.99 },
-    { id: 'coca-zero-15',  name: 'Coca-Cola Zero 1,5L',    cat: 'bebida', badge: null, desc: 'Sem açúcar. Garrafa 1,5L.', price: 14.99 },
-    { id: 'guarana-1l',    name: 'Guaraná Antarctica 1L',   cat: 'bebida', badge: null, desc: 'Embalagem 1L.', price: 11.99 }
+    { id: 'coca-2l',      name: 'Coca-Cola Original 2L',   cat: 'bebida', badge: null, img: IMG.beb, desc: 'Garrafa 2L bem gelada.', price: 17.99 },
+    { id: 'coca-zero-2l', name: 'Coca-Cola Zero 2L',       cat: 'bebida', badge: null, img: IMG.beb, desc: 'Zero açúcar. Garrafa 2L.', price: 17.99 },
+    { id: 'coca-15',      name: 'Coca-Cola Original 1,5L', cat: 'bebida', badge: null, img: IMG.beb, desc: 'Garrafa 1,5L.', price: 14.99 },
+    { id: 'coca-zero-15', name: 'Coca-Cola Zero 1,5L',     cat: 'bebida', badge: null, img: IMG.beb, desc: 'Zero açúcar. Garrafa 1,5L.', price: 14.99 },
+    { id: 'guarana-1l',   name: 'Guaraná Antarctica 1L',   cat: 'bebida', badge: null, img: IMG.beb, desc: 'Embalagem 1L gelada.', price: 11.99 }
   ];
 
   /* ================================================================
@@ -994,7 +1050,7 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   /* ================================================================
      RENDER DO CARDÁPIO
      ================================================================ */
-  var activeCat = 'all';
+  var activeCat = 'salgada';
 
   function getFiltered() {
     if (activeCat === 'all') return MENU;
@@ -1081,7 +1137,15 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   function cardHTML(item) {
     var badge = item.badge === 'top' ? '<span class="cd-card__badge cd-card__badge--top">🔥 Mais pedido</span>' :
                 item.badge === 'new' ? '<span class="cd-card__badge cd-card__badge--new">Novo</span>' : '';
-    var body = '<div class="cd-card__body">' + badge +
+
+    var imgHtml = item.img
+      ? '<div class="cd-card__img">' + badge +
+          '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />' +
+        '</div>'
+      : '';
+    var inlineBadge = item.img ? '' : badge;
+
+    var body = '<div class="cd-card__body">' + inlineBadge +
       '<h3 class="cd-card__name">' + item.name + '</h3>' +
       '<p class="cd-card__desc">' + item.desc + '</p>' +
       '</div>';
@@ -1089,13 +1153,13 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     var actions;
     if (item.sizes) {
       actions = '<div class="cd-card__sizes">' +
-        makeAddBtn('M', item) +
         makeAddBtn('G', item) +
+        makeAddBtn('Q', item) +
         '</div>';
     } else {
       actions = makeAddBtn(null, item);
     }
-    return '<div class="cd-card">' + body + actions + '</div>';
+    return '<div class="cd-card">' + imgHtml + body + actions + '</div>';
   }
 
   /* ================================================================
