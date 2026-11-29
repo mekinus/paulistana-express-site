@@ -351,6 +351,33 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
 .btn-send-wa svg { width: 22px; height: 22px; }
 .send-note { font-size: 12px; color: var(--fg-2); text-align: center; margin-top: 10px; line-height: 1.5; }
 
+/* Tela de sucesso pós-pedido */
+.order-success { display: none; text-align: center; }
+.order-success.is-show { display: block; }
+.order-success__icon {
+  width: 72px; height: 72px; background: #ECFBF2; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.order-success__icon svg { width: 36px; height: 36px; color: #16A34A; }
+.order-success__title { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--graphite-900); margin: 0 0 8px; }
+.order-success__sub { color: var(--fg-2); font-size: 14px; line-height: 1.65; margin: 0 0 20px; }
+.order-success__num {
+  background: var(--graphite-50); border-radius: var(--radius-md);
+  padding: 14px 18px; font-size: 13px; color: var(--fg-2); margin-bottom: 22px; border: 1.5px solid var(--border);
+}
+.order-success__num strong { font-size: 22px; color: var(--graphite-900); font-weight: 900; display: block; margin-top: 4px; letter-spacing: .05em; }
+.order-success__steps { text-align: left; margin-bottom: 24px; background: var(--graphite-50); border-radius: var(--radius-md); padding: 18px 20px; }
+.order-success__steps h4 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); margin: 0 0 12px; }
+.order-success__steps ol { margin: 0; padding-left: 20px; color: var(--fg); font-size: 14px; line-height: 1.75; }
+.order-success__steps ol li { margin-bottom: 4px; }
+.btn-close-success {
+  width: 100%; background: var(--graphite-900); color: #fff; border: none;
+  border-radius: var(--radius-pill); padding: 16px; font-family: var(--font-display);
+  font-weight: 800; font-size: 15px; cursor: pointer; letter-spacing: .02em;
+  transition: background var(--dur-fast);
+}
+.btn-close-success:hover { background: var(--graphite-700); }
+
 /* Responsive */
 @media (max-width: 600px) {
   .cd-topbar p { gap: 12px; font-size: 12px; }
@@ -436,6 +463,11 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   </p>
 </div>
 
+<!-- Banner de urgência dinâmico -->
+<div id="urgencyBanner" style="background:var(--red-500);color:#fff;text-align:center;padding:10px 16px;font-family:var(--font-display);font-weight:800;font-size:13px;letter-spacing:.03em;display:none;">
+  🔥 <span id="urgencyText"></span>
+</div>
+
 <!-- Tabs -->
 <div class="cd-tabs" id="cdTabs">
   <div class="cd-tabs__inner" id="cdTabsInner">
@@ -503,6 +535,10 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
           <input class="cd-input" type="text" id="f-name" placeholder="Ex.: João Silva" required autocomplete="name" />
         </div>
         <div class="cd-form-group">
+          <label class="cd-label" for="f-tel">WhatsApp / Telefone *</label>
+          <input class="cd-input" type="tel" id="f-tel" placeholder="(91) 9 1234-5678" required autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="cd-form-group">
           <label class="cd-label" for="f-street">Rua e número *</label>
           <input class="cd-input" type="text" id="f-street" placeholder="Ex.: Rua das Flores, 123" required autocomplete="address-line1" />
         </div>
@@ -539,8 +575,31 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.516 5.26l-.999 3.648 3.972-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
           Enviar pedido pelo WhatsApp
         </button>
-        <p class="send-note">Você será redirecionado para o WhatsApp com o pedido montado. A atendente confirma a entrega e envia o total.</p>
+        <p class="send-note">Você será redirecionado para o WhatsApp. A atendente confirma e envia o link de pagamento em até 5 minutos.</p>
       </form>
+
+      <!-- Tela de sucesso (oculta até o pedido ser enviado) -->
+      <div class="order-success" id="orderSuccess">
+        <div class="order-success__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 class="order-success__title">Pedido enviado!</h3>
+        <p class="order-success__sub">Seu pedido chegou no nosso WhatsApp.<br>A atendente confirma em <strong>até 5 minutos</strong>.</p>
+        <div class="order-success__num">
+          Número do pedido
+          <strong id="successOrderNum">#000000</strong>
+        </div>
+        <div class="order-success__steps">
+          <h4>O que acontece agora</h4>
+          <ol>
+            <li>A atendente confirma os itens e o valor total</li>
+            <li><strong>PIX:</strong> ela envia a chave e o link de pagamento pelo WhatsApp</li>
+            <li><strong>Cartão:</strong> maquininha Stone/TON na sua porta</li>
+            <li>Sua pizza chega quentinha em ~40 minutos 🍕</li>
+          </ol>
+        </div>
+        <button class="btn-close-success" id="btnCloseSuccess">Fechar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -825,6 +884,10 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     checkoutModal.classList.remove('is-open');
     overlayEl.classList.remove('is-open');
     document.body.style.overflow = '';
+    /* Reseta para o formulário na próxima abertura */
+    document.getElementById('orderSuccess').classList.remove('is-show');
+    document.getElementById('checkoutForm').style.display = '';
+    document.getElementById('orderSummary').style.display = '';
   }
 
   document.getElementById('btnCheckout').addEventListener('click', function() {
@@ -844,9 +907,18 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   /* ================================================================
      SUBMIT — monta mensagem e abre WhatsApp
      ================================================================ */
+  /* Fechar tela de sucesso */
+  document.getElementById('btnCloseSuccess').addEventListener('click', function() {
+    closeCheckout();
+    document.getElementById('orderSuccess').classList.remove('is-show');
+    document.getElementById('checkoutForm').style.display = '';
+    document.getElementById('orderSummary').style.display = '';
+  });
+
   document.getElementById('checkoutForm').addEventListener('submit', function(e) {
     e.preventDefault();
     var name    = document.getElementById('f-name').value.trim();
+    var tel     = document.getElementById('f-tel').value.trim();
     var street  = document.getElementById('f-street').value.trim();
     var bairro  = document.getElementById('f-bairro').value.trim();
     var comp    = document.getElementById('f-comp').value.trim();
@@ -854,20 +926,33 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     var obs     = document.getElementById('f-obs').value.trim();
 
     if (!name)   { document.getElementById('f-name').focus();   return showToast('Informe seu nome'); }
+    if (!tel)    { document.getElementById('f-tel').focus();    return showToast('Informe seu telefone/WhatsApp'); }
     if (!street) { document.getElementById('f-street').focus(); return showToast('Informe a rua e número'); }
     if (!bairro) { document.getElementById('f-bairro').focus(); return showToast('Informe o bairro'); }
     if (!payEl)  { return showToast('Escolha a forma de pagamento'); }
 
     var payLabel = payEl.value === 'pix'
-      ? 'PIX (aguardo a chave pelo WhatsApp)'
+      ? 'PIX — aguardo chave e link de pagamento pelo WhatsApp'
       : 'Cartão na maquininha (Stone/TON) na entrega';
 
     var address = street + ', ' + bairro + (comp ? ' — ' + comp : '') + ' — Belém/PA';
 
-    var lines = ['*🍕 Pedido — Paulistana Express Pizzaria*', ''];
+    /* Número do pedido: #AAMMDDHHNN */
+    var now = new Date();
+    var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+    var orderNum = '#' + String(now.getFullYear()).slice(-2) +
+      pad(now.getMonth() + 1) + pad(now.getDate()) +
+      pad(now.getHours()) + pad(now.getMinutes());
+
+    var lines = [
+      '*🍕 NOVO PEDIDO — Paulistana Express Pizzaria*',
+      '*Nº ' + orderNum + '*',
+      ''
+    ];
     lines.push('*Cliente:* ' + name);
+    lines.push('*Telefone:* ' + tel);
     lines.push('');
-    lines.push('*Itens:*');
+    lines.push('*─── ITENS ───*');
     cart.forEach(function(it) {
       lines.push('• ' + it.qty + 'x ' + it.name +
         (it.size ? ' (' + SIZE_LABELS[it.size] + ')' : '') +
@@ -877,23 +962,33 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
     lines.push('*Subtotal:* ' + fmt(cartTotal()));
     lines.push('*Taxa de entrega:* a combinar');
     lines.push('');
+    lines.push('*─── ENTREGA ───*');
     lines.push('*Endereço:* ' + address);
-    lines.push('*Pagamento:* ' + payLabel);
-    if (obs) lines.push('*Obs.:* ' + obs);
     lines.push('');
-    lines.push('_(Pedido feito pelo site paulistanaexpresspizzaria.com.br)_');
+    lines.push('*─── PAGAMENTO ───*');
+    lines.push(payLabel);
+    if (obs) { lines.push(''); lines.push('*Obs.:* ' + obs); }
+    lines.push('');
+    lines.push('_(via site paulistanaexpresspizzaria.com.br)_');
 
     var msg = lines.join('\n');
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 
-    /* Limpa o carrinho após abrir o WhatsApp */
+    /* Abre WhatsApp */
     window.open(url, '_blank', 'noopener');
+
+    /* Limpa carrinho */
     cart = [];
     saveCart();
     updateFab();
     renderCartUI();
-    closeCheckout();
-    showToast('Pedido enviado! Aguarde a confirmação. 🍕');
+
+    /* Mostra tela de sucesso dentro do modal (não fecha) */
+    document.getElementById('successOrderNum').textContent = orderNum;
+    document.getElementById('checkoutForm').style.display = 'none';
+    document.getElementById('orderSummary').style.display = 'none';
+    document.getElementById('orderSuccess').classList.add('is-show');
+    document.getElementById('checkoutModal').scrollTop = 0;
   });
 
   /* ================================================================
@@ -1010,6 +1105,24 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
   renderTabs();
   renderProducts();
   updateFab();
+
+  /* Banner de urgência dinâmico por horário */
+  (function() {
+    var now = new Date();
+    var h = now.getHours();
+    var d = now.getDay(); // 0=dom, 5=sex, 6=sab
+    var banner = document.getElementById('urgencyBanner');
+    var text   = document.getElementById('urgencyText');
+    var msg = null;
+    if (h >= 18 && h < 22 && (d === 5 || d === 6 || d === 0)) {
+      msg = 'Noite de pico! Peça agora para garantir entrega em ~40 min.';
+    } else if (h >= 11 && h < 14) {
+      msg = 'Almoço especial — pede agora e chega quentinha!';
+    } else if (h >= 18 && h < 23) {
+      msg = 'Forno aceso! Monte seu pedido e receba em ~40 minutos.';
+    }
+    if (msg) { text.textContent = msg; banner.style.display = 'block'; }
+  })();
 
 })();
 </script>
