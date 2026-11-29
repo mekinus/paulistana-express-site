@@ -1060,49 +1060,55 @@ textarea.cd-input { resize: vertical; min-height: 80px; }
 
   function renderCustBody() {
     var isDoce = custState.item && custState.item.cat === 'doce';
-    var html = '<p class="cust-section-title">Escolha a borda</p><div class="cust-options" id="custBordas">';
-    BORDAS.forEach(function(b) {
-      // hide chocolate border for salgadas
-      if (b.id === 'choc' && !isDoce) return;
-      // hide catupiry/cheddar/requeijao for doces (keep choc + trad)
-      if (isDoce && (b.id === 'catupiry' || b.id === 'cheddar' || b.id === 'requeijao')) return;
-      var sel = custState.borda && custState.borda.id === b.id ? ' is-selected' : '';
-      html += '<label class="cust-option' + sel + '" data-borda="' + b.id + '">' +
-        '<input type="radio" name="borda" value="' + b.id + '"/>' +
-        '<span class="cust-option__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
-        '<span class="cust-option__label">' + b.label + '</span>' +
-        '<span class="cust-option__price' + (b.price === 0 ? ' is-free' : '') + '">' +
-          (b.price === 0 ? 'Incluído' : '+' + fmt(b.price)) +
-        '</span>' +
-      '</label>';
-    });
-    html += '</div>';
+    var isQuadrada = custState.size === 'Q';
+    var html = '';
+
+    if (!isQuadrada) {
+      html += '<p class="cust-section-title">Escolha a borda</p><div class="cust-options" id="custBordas">';
+      BORDAS.forEach(function(b) {
+        if (b.id === 'choc' && !isDoce) return;
+        if (isDoce && (b.id === 'catupiry' || b.id === 'cheddar' || b.id === 'requeijao')) return;
+        var sel = custState.borda && custState.borda.id === b.id ? ' is-selected' : '';
+        html += '<div class="cust-option' + sel + '" data-borda="' + b.id + '">' +
+          '<span class="cust-option__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+          '<span class="cust-option__label">' + b.label + '</span>' +
+          '<span class="cust-option__price' + (b.price === 0 ? ' is-free' : '') + '">' +
+            (b.price === 0 ? 'Incluído' : '+' + fmt(b.price)) +
+          '</span>' +
+        '</div>';
+      });
+      html += '</div>';
+    } else {
+      custState.borda = BORDAS[0]; // força "sem borda" para Quadrada
+    }
 
     if (!isDoce) {
       html += '<p class="cust-section-title">Adicionais <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--fg-3)">(opcional)</span></p>';
       html += '<div class="cust-options" id="custAdics">';
       ADICIONAIS.forEach(function(a) {
         var sel = custState.adicionais.find(function(x){return x.id===a.id;}) ? ' is-selected' : '';
-        html += '<label class="cust-option' + sel + '" data-adic="' + a.id + '">' +
-          '<input type="checkbox" name="adic" value="' + a.id + '"/>' +
+        html += '<div class="cust-option' + sel + '" data-adic="' + a.id + '">' +
           '<span class="cust-option__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
           '<span class="cust-option__label">' + a.label + '</span>' +
           '<span class="cust-option__price">+' + fmt(a.price) + '</span>' +
-        '</label>';
+        '</div>';
       });
       html += '</div>';
     }
 
     document.getElementById('custModalBody').innerHTML = html;
 
-    document.querySelectorAll('#custBordas .cust-option').forEach(function(el) {
-      el.addEventListener('click', function() {
-        custState.borda = BORDAS.find(function(b){return b.id===el.dataset.borda;});
-        document.querySelectorAll('#custBordas .cust-option').forEach(function(e){ e.classList.remove('is-selected'); });
-        el.classList.add('is-selected');
-        updateCustTotal();
+    var bordaEl = document.getElementById('custBordas');
+    if (bordaEl) {
+      bordaEl.querySelectorAll('.cust-option').forEach(function(el) {
+        el.addEventListener('click', function() {
+          custState.borda = BORDAS.find(function(b){return b.id===el.dataset.borda;});
+          bordaEl.querySelectorAll('.cust-option').forEach(function(e){ e.classList.remove('is-selected'); });
+          el.classList.add('is-selected');
+          updateCustTotal();
+        });
       });
-    });
+    }
 
     var adicsEl = document.getElementById('custAdics');
     if (adicsEl) {
