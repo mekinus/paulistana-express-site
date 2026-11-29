@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cardápio | Paulistana Express Pizzaria — Pizza Delivery em Belém</title>
+<meta name="description" content="Peça sua pizza online! Cardápio completo da Paulistana Express Pizzaria. Delivery em Belém em até 40 min. Pague com PIX ou cartão na entrega." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.paulistanaexpresspizzaria.com.br/cardapio.html" />
+<link rel="icon" type="image/png" href="assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+/* ================================================================
+   CARDÁPIO — estilos específicos (complementa styles.css + tokens)
+   ================================================================ */
+
+/* --- Page shell --- */
+.cd-page { background: var(--graphite-50); min-height: 100vh; padding-top: 84px; }
+
+/* --- Top bar do cardápio --- */
+.cd-topbar {
+  background: var(--graphite-900);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 20px 24px;
+  text-align: center;
+}
+.cd-topbar p {
+  margin: 0; color: var(--graphite-300); font-size: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.cd-topbar .pill-info {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-weight: 700; color: var(--gold-400); font-size: 13px;
+}
+.cd-topbar .pill-info svg { width: 15px; height: 15px; }
+
+/* --- Tabs de categoria --- */
+.cd-tabs {
+  background: #fff; border-bottom: 1px solid var(--border);
+  position: sticky; top: 72px; z-index: 40;
+  overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.cd-tabs::-webkit-scrollbar { display: none; }
+.cd-tabs__inner { display: inline-flex; gap: 0; padding: 0 16px; min-width: 100%; }
+.cd-tab {
+  flex: none; padding: 16px 20px; font-family: var(--font-display);
+  font-weight: 700; font-size: 14px; color: var(--fg-2); letter-spacing: .01em;
+  border: none; background: none; cursor: pointer;
+  border-bottom: 3px solid transparent; transition: color var(--dur-base), border-color var(--dur-base);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.cd-tab:hover { color: var(--fg); }
+.cd-tab.is-active { color: var(--red-500); border-bottom-color: var(--red-500); }
+.cd-tab .cd-tab-count {
+  background: var(--graphite-100); color: var(--graphite-500);
+  border-radius: 999px; font-size: 11px; font-weight: 800;
+  padding: 2px 7px; min-width: 20px; text-align: center;
+}
+
+/* --- Conteúdo principal --- */
+.cd-main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 180px; }
+
+/* --- Seção de categoria --- */
+.cd-section { margin-bottom: 40px; }
+.cd-section__title {
+  font-family: var(--font-display); font-weight: 900; font-size: 22px;
+  color: var(--graphite-900); margin: 0 0 6px; letter-spacing: -.01em;
+}
+.cd-section__sub { font-size: 14px; color: var(--fg-2); margin: 0 0 20px; }
+
+/* --- Grid de produtos --- */
+.cd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* --- Card de produto --- */
+.cd-card {
+  background: #fff; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+}
+.cd-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.cd-card__body { padding: 18px 18px 14px; flex: 1; }
+.cd-card__badge {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.cd-card__badge--new { background: var(--red-50); color: var(--red-600); }
+.cd-card__badge--top { background: var(--gold-100); color: var(--gold-700); }
+.cd-card__name {
+  font-family: var(--font-display); font-weight: 800; font-size: 17px;
+  color: var(--graphite-900); margin: 0 0 6px; letter-spacing: -.01em; line-height: 1.25;
+}
+.cd-card__desc { font-size: 13.5px; color: var(--fg-2); line-height: 1.5; margin: 0; }
+
+/* Tamanhos (pizzas) */
+.cd-card__sizes {
+  padding: 0 18px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cd-size-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.cd-size-row__info { flex: 1; }
+.cd-size-row__label {
+  font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--fg-2);
+}
+.cd-size-row__detail { font-size: 12px; color: var(--fg-3); }
+.cd-size-row__price {
+  font-family: var(--font-display); font-weight: 900; font-size: 18px;
+  color: var(--red-500); min-width: 80px; text-align: right;
+}
+.cd-size-row__btn {
+  background: var(--red-500); color: #fff; border: none; border-radius: var(--radius-pill);
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast);
+  flex-shrink: 0;
+}
+.cd-size-row__btn:hover { background: var(--red-600); }
+.cd-size-row__btn:active { transform: scale(.93); }
+.cd-size-row__btn svg { width: 18px; height: 18px; }
+
+/* Produto simples (bebida / sobremesa) */
+.cd-card__footer {
+  padding: 0 18px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.cd-price-simple {
+  font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--red-500);
+}
+.cd-add-btn {
+  background: var(--red-500); color: #fff; border: none; border-radius: var(--radius-pill);
+  padding: 11px 22px; font-family: var(--font-display); font-weight: 800; font-size: 14px;
+  cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast);
+  display: flex; align-items: center; gap: 8px;
+}
+.cd-add-btn:hover { background: var(--red-600); }
+.cd-add-btn:active { transform: scale(.97); }
+.cd-add-btn svg { width: 16px; height: 16px; }
+
+/* --- Toast de confirmação --- */
+.cd-toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--graphite-800); color: #fff; padding: 13px 22px; border-radius: var(--radius-pill);
+  font-weight: 700; font-size: 14px; white-space: nowrap; z-index: 200;
+  opacity: 0; transition: opacity .22s, transform .22s; pointer-events: none;
+  display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-lg);
+}
+.cd-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.cd-toast svg { color: var(--gold-400); width: 18px; height: 18px; }
+
+/* --- FAB carrinho --- */
+.cart-fab {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  background: var(--red-500); color: #fff; border: none;
+  border-radius: var(--radius-pill); padding: 16px 24px;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+  box-shadow: var(--shadow-red); cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: transform var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast);
+}
+.cart-fab:hover { background: var(--red-600); transform: translateY(-2px); }
+.cart-fab:active { transform: scale(.97); }
+.cart-fab svg { width: 22px; height: 22px; }
+.cart-fab__count {
+  background: var(--gold-500); color: var(--graphite-900);
+  border-radius: 999px; min-width: 24px; height: 24px; padding: 0 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; line-height: 1;
+}
+.cart-fab.is-hidden { opacity: 0; pointer-events: none; transform: scale(.85); }
+.cart-fab.is-bump { animation: bump .3s var(--ease-spring); }
+@keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+/* --- Overlay --- */
+.cd-overlay {
+  position: fixed; inset: 0; background: rgba(19,17,21,.55); z-index: 110;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-base);
+}
+.cd-overlay.is-open { opacity: 1; pointer-events: all; }
+
+/* --- Drawer do carrinho --- */
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(430px, 100vw); background: #fff;
+  z-index: 120; display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+  box-shadow: var(--shadow-xl);
+}
+.cart-drawer.is-open { transform: translateX(0); }
+
+.cart-drawer__head {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  background: var(--graphite-900);
+}
+.cart-drawer__title {
+  font-family: var(--font-display); font-weight: 900; font-size: 18px;
+  color: #fff; flex: 1; margin: 0;
+}
+.cart-close {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08); color: var(--cream); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast);
+}
+.cart-close:hover { background: rgba(255,255,255,.18); }
+.cart-close svg { width: 20px; height: 20px; }
+
+.cart-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+/* Estado vazio */
+.cart-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; text-align: center; color: var(--fg-2); gap: 14px; padding: 40px 20px;
+}
+.cart-empty svg { width: 56px; height: 56px; color: var(--graphite-200); }
+.cart-empty b { font-size: 17px; color: var(--graphite-700); display: block; }
+.cart-empty span { font-size: 14px; }
+
+/* Item do carrinho */
+.cart-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.cart-item:last-child { border-bottom: none; }
+.cart-item__info { flex: 1; }
+.cart-item__name { font-weight: 700; font-size: 15px; color: var(--graphite-900); line-height: 1.3; }
+.cart-item__sub { font-size: 13px; color: var(--fg-2); margin-top: 2px; }
+.cart-item__price { font-family: var(--font-display); font-weight: 900; font-size: 16px; color: var(--red-500); }
+.cart-item__ctrl { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.cart-qty-btn {
+  width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+  background: none; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.cart-qty-btn:hover { background: var(--red-50); border-color: var(--red-300); color: var(--red-600); }
+.cart-qty-btn svg { width: 14px; height: 14px; }
+.cart-qty { font-weight: 800; font-size: 15px; min-width: 20px; text-align: center; }
+
+.cart-footer {
+  flex-shrink: 0; padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--graphite-50);
+}
+.cart-total-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px; font-size: 14px; color: var(--fg-2);
+}
+.cart-total-row.is-main {
+  font-family: var(--font-display); font-weight: 900; font-size: 22px;
+  color: var(--graphite-900); margin-top: 10px; margin-bottom: 20px;
+}
+.cart-total-row.is-main span:last-child { color: var(--red-500); }
+.cart-btn-checkout {
+  width: 100%; background: var(--red-500); color: #fff; border: none;
+  border-radius: var(--radius-pill); padding: 18px; font-family: var(--font-display);
+  font-weight: 900; font-size: 16px; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 12px; letter-spacing: .02em; text-transform: uppercase;
+  box-shadow: var(--shadow-red); transition: background var(--dur-fast), transform var(--dur-fast);
+}
+.cart-btn-checkout:hover { background: var(--red-600); transform: translateY(-2px); }
+.cart-btn-checkout:active { transform: scale(.98); }
+.cart-btn-checkout svg { width: 22px; height: 22px; }
+
+/* --- Modal de finalização --- */
+.checkout-modal {
+  position: fixed; inset: 0; z-index: 130;
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-base);
+}
+@media (min-width: 600px) {
+  .checkout-modal { align-items: center; }
+}
+.checkout-modal.is-open { opacity: 1; pointer-events: all; }
+.checkout-modal__box {
+  background: #fff; width: min(520px, 100vw); max-height: 92dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow-y: auto; display: flex; flex-direction: column;
+  transform: translateY(40px);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+@media (min-width: 600px) {
+  .checkout-modal__box { border-radius: var(--radius-xl); transform: translateY(20px) scale(.96); }
+}
+.checkout-modal.is-open .checkout-modal__box { transform: none; }
+.checkout-modal__head {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; background: var(--graphite-900);
+  border-radius: inherit; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.checkout-modal__title { font-family: var(--font-display); font-weight: 900; font-size: 17px; color: #fff; flex: 1; margin: 0; }
+.checkout-modal__body { padding: 24px; flex: 1; overflow-y: auto; }
+
+/* Formulário */
+.cd-form-group { margin-bottom: 18px; }
+.cd-label {
+  display: block; font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--graphite-600); margin-bottom: 8px;
+}
+.cd-input {
+  width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: 15px; color: var(--fg); background: var(--bg);
+  transition: border-color var(--dur-fast);
+}
+.cd-input:focus { outline: none; border-color: var(--red-400); box-shadow: 0 0 0 3px var(--focus-ring); }
+.cd-input::placeholder { color: var(--fg-3); }
+textarea.cd-input { resize: vertical; min-height: 80px; }
+
+/* Pagamento */
+.pay-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.pay-option {
+  flex: 1; min-width: 130px; border: 2px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px; cursor: pointer; transition: border-color var(--dur-fast), background var(--dur-fast);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.pay-option.is-selected { border-color: var(--red-500); background: var(--red-50); }
+.pay-option input { display: none; }
+.pay-option__icon { width: 28px; height: 28px; }
+.pay-option__name { font-weight: 800; font-size: 14px; color: var(--graphite-900); }
+.pay-option__detail { font-size: 12px; color: var(--fg-2); }
+
+.cd-order-summary {
+  background: var(--graphite-50); border-radius: var(--radius-md); padding: 16px;
+  margin-bottom: 20px; font-size: 14px;
+}
+.cd-order-summary h4 { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); margin: 0 0 10px; }
+.cd-order-summary .os-line { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; color: var(--fg); }
+.cd-order-summary .os-line.os-total { font-weight: 900; color: var(--red-500); font-size: 16px; border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; }
+.cd-order-summary .os-fee { color: var(--fg-2); font-style: italic; }
+
+.btn-send-wa {
+  width: 100%; background: var(--whats); color: #fff; border: none;
+  border-radius: var(--radius-pill); padding: 18px; font-family: var(--font-display);
+  font-weight: 900; font-size: 16px; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 12px; letter-spacing: .02em; text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(37,211,102,.32); transition: background var(--dur-fast), transform var(--dur-fast);
+  margin-top: 4px;
+}
+.btn-send-wa:hover { background: #1fb957; transform: translateY(-2px); }
+.btn-send-wa:active { transform: scale(.98); }
+.btn-send-wa svg { width: 22px; height: 22px; }
+.send-note { font-size: 12px; color: var(--fg-2); text-align: center; margin-top: 10px; line-height: 1.5; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cd-topbar p { gap: 12px; font-size: 12px; }
+  .cd-main { padding: 24px 16px 180px; }
+  .cd-grid { grid-template-columns: 1fr; }
+  .cart-fab { right: 16px; bottom: 16px; }
+}
+@media (max-width: 480px) {
+  .cd-tab { padding: 14px 16px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="header__in">
+    <a href="index.html" class="brand" aria-label="Paulistana Express Pizzaria — início">
+      <img src="assets/images/logo.jpg" alt="Logo Paulistana Express Pizzaria" />
+      <span class="brand__txt">
+        <b>Paulistana</b>
+        <i>Express Pizzaria</i>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="cardapio.html" class="is-active">Cardápio</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--primary" href="cardapio.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Peça online
+      </a>
+      <a class="btn btn--whats" href="https://wa.me/5591991542323" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.516 5.26l-.999 3.648 3.972-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+        <span class="htxt">WhatsApp</span>
+      </a>
+    </div>
+    <button class="navtoggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobnav" id="mobnav">
+  <a href="index.html">Início</a>
+  <a href="cardapio.html" class="is-active" style="color:var(--gold-400)">Cardápio</a>
+  <a href="index.html#sobre">Sobre</a>
+  <a href="index.html#contato">Contato</a>
+  <a class="btn btn--whats" href="https://wa.me/5591991542323" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.516 5.26l-.999 3.648 3.972-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+    Falar no WhatsApp
+  </a>
+</div>
+
+<!-- ===================== TOPO DO CARDÁPIO ===================== -->
+<div class="cd-page">
+<div class="cd-topbar">
+  <p>
+    <span class="pill-info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 6h2l3 5v3.5h-2M8 17.5h7M3 6h9v8.5"/></svg>
+      15–25 min · Grátis
+    </span>
+    <span class="pill-info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Aberto todos os dias
+    </span>
+    <span class="pill-info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Confirma no WhatsApp
+    </span>
+    <span class="pill-info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      PIX ou cartão na entrega
+    </span>
+    <span class="pill-info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z"/></svg>
+      Bordas: Catupiry, Queijo, Requeijão e + — informe nas obs.
+    </span>
+  </p>
+</div>
+
+<!-- Tabs -->
+<div class="cd-tabs" id="cdTabs">
+  <div class="cd-tabs__inner" id="cdTabsInner">
+    <!-- gerado pelo JS -->
+  </div>
+</div>
+
+<!-- Grid de produtos -->
+<main class="cd-main" id="cdMain">
+  <!-- gerado pelo JS -->
+</main>
+</div><!-- .cd-page -->
+
+<!-- ===================== TOAST ===================== -->
+<div class="cd-toast" id="cdToast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="cdToastMsg">Adicionado!</span>
+</div>
+
+<!-- ===================== FAB CARRINHO ===================== -->
+<button class="cart-fab is-hidden" id="cartFab" aria-label="Abrir carrinho">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.98-1.69l1.54-7.3H6"/></svg>
+  Carrinho
+  <span class="cart-fab__count" id="cartCount">0</span>
+</button>
+
+<!-- ===================== OVERLAY ===================== -->
+<div class="cd-overlay" id="cdOverlay"></div>
+
+<!-- ===================== DRAWER DO CARRINHO ===================== -->
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrinho de pedidos">
+  <div class="cart-drawer__head">
+    <h2 class="cart-drawer__title">Meu carrinho</h2>
+    <button class="cart-close" id="cartClose" aria-label="Fechar carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody"><!-- preenchido pelo JS --></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+    <div class="cart-total-row"><span class="os-fee">Taxa de entrega</span><span class="os-fee">a combinar</span></div>
+    <div class="cart-total-row is-main"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="cart-btn-checkout" id="btnCheckout">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.516 5.26l-.999 3.648 3.972-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+      Finalizar pedido
+    </button>
+  </div>
+</div>
+
+<!-- ===================== MODAL DE FINALIZAÇÃO ===================== -->
+<div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
+  <div class="checkout-modal__box">
+    <div class="checkout-modal__head">
+      <h2 class="checkout-modal__title">Finalizar pedido</h2>
+      <button class="cart-close" id="checkoutClose" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="checkout-modal__body">
+      <div class="cd-order-summary" id="orderSummary"><!-- preenchido pelo JS --></div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="cd-form-group">
+          <label class="cd-label" for="f-name">Seu nome *</label>
+          <input class="cd-input" type="text" id="f-name" placeholder="Ex.: João Silva" required autocomplete="name" />
+        </div>
+        <div class="cd-form-group">
+          <label class="cd-label" for="f-street">Rua e número *</label>
+          <input class="cd-input" type="text" id="f-street" placeholder="Ex.: Rua das Flores, 123" required autocomplete="address-line1" />
+        </div>
+        <div class="cd-form-group">
+          <label class="cd-label" for="f-bairro">Bairro *</label>
+          <input class="cd-input" type="text" id="f-bairro" placeholder="Ex.: Sacramenta" required />
+        </div>
+        <div class="cd-form-group">
+          <label class="cd-label" for="f-comp">Complemento</label>
+          <input class="cd-input" type="text" id="f-comp" placeholder="Apto, bloco, referência…" autocomplete="address-line2" />
+        </div>
+        <div class="cd-form-group">
+          <label class="cd-label">Forma de pagamento *</label>
+          <div class="pay-options" id="payOptions">
+            <label class="pay-option" id="payPix">
+              <input type="radio" name="payment" value="pix" />
+              <svg class="pay-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span class="pay-option__name">PIX</span>
+              <span class="pay-option__detail">A atendente envia a chave e o valor pelo WhatsApp</span>
+            </label>
+            <label class="pay-option" id="payCard">
+              <input type="radio" name="payment" value="card" />
+              <svg class="pay-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span class="pay-option__name">Cartão na entrega</span>
+              <span class="pay-option__detail">Maquininha Stone ou TON na hora da entrega</span>
+            </label>
+          </div>
+        </div>
+        <div class="cd-form-group">
+          <label class="cd-label" for="f-obs">Observações</label>
+          <textarea class="cd-input" id="f-obs" placeholder="Ex.: massa fina, borda de Catupiry, sem cebola…" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-send-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.516 5.26l-.999 3.648 3.972-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+          Enviar pedido pelo WhatsApp
+        </button>
+        <p class="send-note">Você será redirecionado para o WhatsApp com o pedido montado. A atendente confirma a entrega e envia o total.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     CONSTANTES — EDITE AQUI os dados do negócio
+     ================================================================ */
+  var WA_NUMBER = '5591991542323';
+  var DELIVERY_FEE = 0; // 0 = "a combinar"
+
+  /* ================================================================
+     CARDÁPIO — EDITE AQUI os produtos
+     Estrutura:
+       id        : identificador único (texto, sem espaços)
+       name      : nome exibido
+       desc      : descrição curta (ingredientes principais)
+       cat       : 'tradicional' | 'especial' | 'bebida' | 'sobremesa'
+       badge     : 'top' | 'new' | null
+       sizes     : { M: preço, G: preço }  — para pizzas
+       price     : número                   — para itens sem tamanho
+     ================================================================ */
+  var MENU = [
+    // --- PROMOÇÕES E COMBOS ---
+    { id: 'promo-musca', name: 'Muçarela + Guaraná 1L', cat: 'promocao', badge: 'top',
+      desc: 'Pizza de muçarela com massa napolitana de longa fermentação + Guaraná Antarctica 1L gelado.',
+      price: 69.00 },
+    { id: 'promo-calb', name: 'Calabresa + Guaraná 1L', cat: 'promocao', badge: null,
+      desc: 'Pizza de calabresa com molho de tomate, muçarela e orégano + Guaraná Antarctica 1L gelado.',
+      price: 78.00 },
+    { id: 'promo-mista', name: 'Mista + Guaraná 1L', cat: 'promocao', badge: null,
+      desc: 'Pizza mista (muçarela, presunto, calabresa, orégano) + Guaraná Antarctica 1L gelado.',
+      price: 78.00 },
+    { id: 'promo-pres', name: 'Presunto + Guaraná 1L', cat: 'promocao', badge: null,
+      desc: 'Pizza de presunto com molho especial, muçarela e orégano + Guaraná Antarctica 1L gelado.',
+      price: 78.00 },
+    { id: 'combo-duplo', name: 'Combo Duplo', cat: 'promocao', badge: null,
+      desc: '2 pizzas grandes (Calabresa + Muçarela) + 1 Guaraná Antarctica 1L. Perfeito pra dividir!',
+      price: 92.00 },
+    { id: 'combo-mega', name: 'Mega Combo (5 Pizzas)', cat: 'promocao', badge: null,
+      desc: '4 pizzas grandes salgadas (Calabresa, Muçarela, Frango, Mexicana) + 1 pizza de Chocolate (pequena) + 2 Guaraná 1L. A festa completa!',
+      price: 199.00 },
+
+    // --- PIZZAS SALGADAS (Grande 8 fatias / Quadrada 16 fatias) ---
+    { id: 'mista', name: 'Mista', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, presunto, calabresa e orégano.',
+      sizes: { G: 69.00, Q: 79.00 } },
+    { id: 'calabresa', name: 'Calabresa', cat: 'salgada', badge: 'top',
+      desc: 'Molho especial, calabresa artesanal, muçarela, cebola e orégano.',
+      sizes: { G: 79.00, Q: 79.00 } },
+    { id: 'quatro-queijos', name: 'Quatro Queijos', cat: 'salgada', badge: 'top',
+      desc: 'Molho especial, muçarela, provolone, parmesão, Catupiry e orégano.',
+      sizes: { G: 79.00, Q: 79.00 } },
+    { id: 'mexicana', name: 'Mexicana', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, calabresa picada, cebola e pimenta calabresa.',
+      sizes: { G: 79.00, Q: 79.00 } },
+    { id: 'portuguesa', name: 'Portuguesa', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, presunto, ovos, cebola, azeitona e ervilha.',
+      sizes: { G: 78.00, Q: 79.00 } },
+    { id: 'marguerita', name: 'Marguerita Especial', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, tomate cereja, manjericão e orégano.',
+      sizes: { G: 78.00, Q: 79.00 } },
+    { id: 'paraense', name: 'Paraense', cat: 'salgada', badge: 'new',
+      desc: 'Molho especial, muçarela, camarão rosa, jambu no tucupi e orégano. Sabor da Amazônia!',
+      price: 108.00 },
+    { id: 'file', name: 'Filé', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, filé bovino, fios de Catupiry e orégano.',
+      price: 109.00 },
+    { id: 'camarao-rosa', name: 'Camarão Rosa', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, camarão rosa, Catupiry e orégano.',
+      price: 118.00 },
+    { id: 'marajoara', name: 'Marajoara', cat: 'salgada', badge: null,
+      desc: 'Molho especial, muçarela, camarão rosa com jambu, charque e orégano. Uma viagem ao Marajó!',
+      price: 119.00 },
+    { id: 'paulistana', name: 'Paulistana Especial', cat: 'salgada', badge: 'top',
+      desc: 'Molho especial da casa, muçarela, calabresa artesanal com borda de Catupiry. Nosso carro-chefe!',
+      price: 129.00 },
+
+    // --- PIZZAS DOCES (Grande 8 fatias) ---
+    { id: 'choc-morango', name: 'Chocolate com Morango', cat: 'doce', badge: null,
+      desc: 'Nutella cremosa com morangos frescos sobre massa napolitana de longa fermentação.', price: 69.00 },
+    { id: 'romeu-julieta', name: 'Romeu e Julieta', cat: 'doce', badge: null,
+      desc: 'Suavidade do queijo com sabor marcante da goiabada. Equilíbrio perfeito entre doce e salgado.', price: 69.00 },
+    { id: 'brigadeiro-marsh', name: 'Brigadeiro com Marshmallow', cat: 'doce', badge: null,
+      desc: 'Brigadeiro cremoso unido à textura macia dos Marshmallows Fini.', price: 69.00 },
+    { id: 'mam', name: 'M&M', cat: 'doce', badge: null,
+      desc: 'Base de chocolate cremoso coberta com os icônicos e crocantes M&Ms.', price: 69.00 },
+
+    // --- BEBIDAS ---
+    { id: 'coca-2l',       name: 'Coca-Cola Original 2L',  cat: 'bebida', badge: null, desc: 'Garrafa 2L.', price: 17.99 },
+    { id: 'coca-zero-2l',  name: 'Coca-Cola Zero 2L',      cat: 'bebida', badge: null, desc: 'Sem açúcar. Garrafa 2L.', price: 17.99 },
+    { id: 'coca-15',       name: 'Coca-Cola Original 1,5L', cat: 'bebida', badge: null, desc: 'Garrafa 1,5L.', price: 14.99 },
+    { id: 'coca-zero-15',  name: 'Coca-Cola Zero 1,5L',    cat: 'bebida', badge: null, desc: 'Sem açúcar. Garrafa 1,5L.', price: 14.99 },
+    { id: 'guarana-1l',    name: 'Guaraná Antarctica 1L',   cat: 'bebida', badge: null, desc: 'Embalagem 1L.', price: 11.99 }
+  ];
+
+  /* ================================================================
+     CATEGORIAS
+     ================================================================ */
+  var CATS = [
+    { id: 'all',      label: 'Todos' },
+    { id: 'promocao', label: 'Promoções e Combos' },
+    { id: 'salgada',  label: 'Pizzas Salgadas' },
+    { id: 'doce',     label: 'Pizzas Doces' },
+    { id: 'bebida',   label: 'Bebidas' }
+  ];
+
+  var SIZE_LABELS = { G: 'Grande', Q: 'Quadrada' };
+  var SIZE_DETAILS = { G: '8 fatias · até 4 pessoas', Q: '16 fatias · até 8 pessoas' };
+
+  /* ================================================================
+     CARRINHO — estado
+     ================================================================ */
+  var CART_KEY = 'pfe_cart_v1';
+  var cart = [];
+
+  function loadCart() {
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e) { cart = []; }
+  }
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e) {}
+  }
+  function cartTotal() {
+    return cart.reduce(function(s, it) { return s + it.price * it.qty; }, 0);
+  }
+  function cartQtyTotal() {
+    return cart.reduce(function(s, it) { return s + it.qty; }, 0);
+  }
+
+  function addToCart(id, name, size, price) {
+    var key = id + (size ? '-' + size : '');
+    var ex = cart.find(function(it) { return it.key === key; });
+    if (ex) { ex.qty++; }
+    else { cart.push({ key: key, id: id, name: name, size: size || null, price: price, qty: 1 }); }
+    saveCart();
+    renderCartUI();
+    updateFab();
+    showToast(name + (size ? ' (' + SIZE_LABELS[size] + ')' : '') + ' adicionado!');
+  }
+
+  function changeQty(key, delta) {
+    var idx = cart.findIndex(function(it) { return it.key === key; });
+    if (idx === -1) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart();
+    renderCartUI();
+    updateFab();
+  }
+
+  /* ================================================================
+     FORMATAÇÃO
+     ================================================================ */
+  function fmt(n) { return 'R$ ' + n.toFixed(2).replace('.', ','); }
+
+  /* ================================================================
+     TOAST
+     ================================================================ */
+  var toastEl = document.getElementById('cdToast');
+  var toastMsgEl = document.getElementById('cdToastMsg');
+  var toastTimer;
+  function showToast(msg) {
+    toastMsgEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ================================================================
+     FAB
+     ================================================================ */
+  var fabEl = document.getElementById('cartFab');
+  var countEl = document.getElementById('cartCount');
+  function updateFab() {
+    var qty = cartQtyTotal();
+    countEl.textContent = qty;
+    if (qty > 0) {
+      fabEl.classList.remove('is-hidden');
+      fabEl.classList.add('is-bump');
+      setTimeout(function() { fabEl.classList.remove('is-bump'); }, 400);
+    } else {
+      fabEl.classList.add('is-hidden');
+    }
+  }
+
+  /* ================================================================
+     DRAWER
+     ================================================================ */
+  var drawerEl = document.getElementById('cartDrawer');
+  var overlayEl = document.getElementById('cdOverlay');
+  var cartBodyEl = document.getElementById('cartBody');
+  var cartFooterEl = document.getElementById('cartFooter');
+  var cartSubtotalEl = document.getElementById('cartSubtotal');
+  var cartTotalEl = document.getElementById('cartTotal');
+
+  function openDrawer() {
+    drawerEl.classList.add('is-open');
+    overlayEl.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawerEl.classList.remove('is-open');
+    overlayEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  function renderCartUI() {
+    if (cart.length === 0) {
+      cartBodyEl.innerHTML =
+        '<div class="cart-empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.98-1.69l1.54-7.3H6"/></svg>' +
+        '<b>Carrinho vazio</b>' +
+        '<span>Adicione itens do cardápio para começar seu pedido.</span>' +
+        '</div>';
+      cartFooterEl.style.display = 'none';
+      return;
+    }
+
+    var html = '';
+    cart.forEach(function(it) {
+      html += '<div class="cart-item">' +
+        '<div class="cart-item__info">' +
+          '<div class="cart-item__name">' + it.name + '</div>' +
+          (it.size ? '<div class="cart-item__sub">' + SIZE_LABELS[it.size] + '</div>' : '') +
+          '<div class="cart-item__ctrl">' +
+            '<button class="cart-qty-btn" data-key="' + it.key + '" data-d="-1" aria-label="Remover um">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '</button>' +
+            '<span class="cart-qty">' + it.qty + '</span>' +
+            '<button class="cart-qty-btn" data-key="' + it.key + '" data-d="1" aria-label="Adicionar um">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cart-item__price">' + fmt(it.price * it.qty) + '</div>' +
+      '</div>';
+    });
+    cartBodyEl.innerHTML = html;
+
+    var total = cartTotal();
+    cartSubtotalEl.textContent = fmt(total);
+    cartTotalEl.textContent = fmt(total + DELIVERY_FEE);
+    cartFooterEl.style.display = '';
+
+    cartBodyEl.querySelectorAll('.cart-qty-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        changeQty(btn.dataset.key, parseInt(btn.dataset.d, 10));
+      });
+    });
+  }
+
+  fabEl.addEventListener('click', function() { renderCartUI(); openDrawer(); });
+  document.getElementById('cartClose').addEventListener('click', closeDrawer);
+  overlayEl.addEventListener('click', closeDrawer);
+
+  /* ================================================================
+     CHECKOUT MODAL
+     ================================================================ */
+  var checkoutModal = document.getElementById('checkoutModal');
+  var orderSummaryEl = document.getElementById('orderSummary');
+
+  function openCheckout() {
+    var html = '<h4>Resumo do pedido</h4>';
+    cart.forEach(function(it) {
+      html += '<div class="os-line"><span>' + it.qty + 'x ' + it.name +
+        (it.size ? ' (' + SIZE_LABELS[it.size] + ')' : '') + '</span><span>' + fmt(it.price * it.qty) + '</span></div>';
+    });
+    var total = cartTotal();
+    html += '<div class="os-line os-fee"><span>Taxa de entrega</span><span>a combinar</span></div>';
+    html += '<div class="os-line os-total"><span>Total</span><span>' + fmt(total) + '</span></div>';
+    orderSummaryEl.innerHTML = html;
+
+    checkoutModal.classList.add('is-open');
+    overlayEl.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCheckout() {
+    checkoutModal.classList.remove('is-open');
+    overlayEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('btnCheckout').addEventListener('click', function() {
+    closeDrawer();
+    setTimeout(openCheckout, 120);
+  });
+  document.getElementById('checkoutClose').addEventListener('click', closeCheckout);
+
+  /* Seleção de pagamento */
+  document.querySelectorAll('.pay-option').forEach(function(label) {
+    label.addEventListener('click', function() {
+      document.querySelectorAll('.pay-option').forEach(function(l) { l.classList.remove('is-selected'); });
+      label.classList.add('is-selected');
+    });
+  });
+
+  /* ================================================================
+     SUBMIT — monta mensagem e abre WhatsApp
+     ================================================================ */
+  document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name    = document.getElementById('f-name').value.trim();
+    var street  = document.getElementById('f-street').value.trim();
+    var bairro  = document.getElementById('f-bairro').value.trim();
+    var comp    = document.getElementById('f-comp').value.trim();
+    var payEl   = document.querySelector('.pay-option.is-selected input');
+    var obs     = document.getElementById('f-obs').value.trim();
+
+    if (!name)   { document.getElementById('f-name').focus();   return showToast('Informe seu nome'); }
+    if (!street) { document.getElementById('f-street').focus(); return showToast('Informe a rua e número'); }
+    if (!bairro) { document.getElementById('f-bairro').focus(); return showToast('Informe o bairro'); }
+    if (!payEl)  { return showToast('Escolha a forma de pagamento'); }
+
+    var payLabel = payEl.value === 'pix'
+      ? 'PIX (aguardo a chave pelo WhatsApp)'
+      : 'Cartão na maquininha (Stone/TON) na entrega';
+
+    var address = street + ', ' + bairro + (comp ? ' — ' + comp : '') + ' — Belém/PA';
+
+    var lines = ['*🍕 Pedido — Paulistana Express Pizzaria*', ''];
+    lines.push('*Cliente:* ' + name);
+    lines.push('');
+    lines.push('*Itens:*');
+    cart.forEach(function(it) {
+      lines.push('• ' + it.qty + 'x ' + it.name +
+        (it.size ? ' (' + SIZE_LABELS[it.size] + ')' : '') +
+        ' — ' + fmt(it.price * it.qty));
+    });
+    lines.push('');
+    lines.push('*Subtotal:* ' + fmt(cartTotal()));
+    lines.push('*Taxa de entrega:* a combinar');
+    lines.push('');
+    lines.push('*Endereço:* ' + address);
+    lines.push('*Pagamento:* ' + payLabel);
+    if (obs) lines.push('*Obs.:* ' + obs);
+    lines.push('');
+    lines.push('_(Pedido feito pelo site paulistanaexpresspizzaria.com.br)_');
+
+    var msg = lines.join('\n');
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+    /* Limpa o carrinho após abrir o WhatsApp */
+    window.open(url, '_blank', 'noopener');
+    cart = [];
+    saveCart();
+    updateFab();
+    renderCartUI();
+    closeCheckout();
+    showToast('Pedido enviado! Aguarde a confirmação. 🍕');
+  });
+
+  /* ================================================================
+     RENDER DO CARDÁPIO
+     ================================================================ */
+  var activeCat = 'all';
+
+  function getFiltered() {
+    if (activeCat === 'all') return MENU;
+    return MENU.filter(function(p) { return p.cat === activeCat; });
+  }
+
+  function renderTabs() {
+    var html = '';
+    CATS.forEach(function(c) {
+      var count = c.id === 'all' ? MENU.length : MENU.filter(function(p) { return p.cat === c.id; }).length;
+      html += '<button class="cd-tab' + (c.id === activeCat ? ' is-active' : '') +
+        '" data-cat="' + c.id + '">' + c.label +
+        '<span class="cd-tab-count">' + count + '</span>' +
+        '</button>';
+    });
+    document.getElementById('cdTabsInner').innerHTML = html;
+    document.querySelectorAll('.cd-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        activeCat = btn.dataset.cat;
+        renderTabs();
+        renderProducts();
+      });
+    });
+  }
+
+  function makeAddBtn(size, item) {
+    var sizeKey = size || null;
+    var price   = sizeKey ? item.sizes[sizeKey] : item.price;
+    var label   = sizeKey ? SIZE_LABELS[sizeKey] + ' — ' + fmt(price) : fmt(price);
+    if (sizeKey) {
+      return '<div class="cd-size-row">' +
+        '<div class="cd-size-row__info">' +
+          '<div class="cd-size-row__label">' + SIZE_LABELS[sizeKey] + '</div>' +
+          '<div class="cd-size-row__detail">' + SIZE_DETAILS[sizeKey] + '</div>' +
+        '</div>' +
+        '<span class="cd-size-row__price">' + fmt(price) + '</span>' +
+        '<button class="cd-size-row__btn" data-id="' + item.id + '" data-name="' + item.name + '" data-size="' + sizeKey + '" data-price="' + price + '" aria-label="Adicionar ' + item.name + ' ' + SIZE_LABELS[sizeKey] + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+        '</button>' +
+      '</div>';
+    }
+    return '<div class="cd-card__footer">' +
+      '<span class="cd-price-simple">' + fmt(price) + '</span>' +
+      '<button class="cd-add-btn" data-id="' + item.id + '" data-name="' + item.name + '" data-size="" data-price="' + price + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+        'Adicionar' +
+      '</button>' +
+    '</div>';
+  }
+
+  function renderProducts() {
+    var items = getFiltered();
+    var main  = document.getElementById('cdMain');
+
+    if (activeCat !== 'all') {
+      var cat = CATS.find(function(c) { return c.id === activeCat; });
+      var catHtml = '<div class="cd-section">' +
+        '<h2 class="cd-section__title">' + cat.label + '</h2>' +
+        '<div class="cd-grid">' + items.map(cardHTML).join('') + '</div>' +
+        '</div>';
+      main.innerHTML = catHtml;
+    } else {
+      var catOrder = ['promocao', 'salgada', 'doce', 'bebida'];
+      var html2 = '';
+      catOrder.forEach(function(cid) {
+        var cItems = items.filter(function(p) { return p.cat === cid; });
+        if (!cItems.length) return;
+        var cat2 = CATS.find(function(c) { return c.id === cid; });
+        html2 += '<div class="cd-section">' +
+          '<h2 class="cd-section__title">' + cat2.label + '</h2>' +
+          '<div class="cd-grid">' + cItems.map(cardHTML).join('') + '</div>' +
+          '</div>';
+      });
+      main.innerHTML = html2;
+    }
+
+    main.querySelectorAll('[data-id]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.size || null, parseFloat(btn.dataset.price));
+      });
+    });
+  }
+
+  function cardHTML(item) {
+    var badge = item.badge === 'top' ? '<span class="cd-card__badge cd-card__badge--top">🔥 Mais pedido</span>' :
+                item.badge === 'new' ? '<span class="cd-card__badge cd-card__badge--new">Novo</span>' : '';
+    var body = '<div class="cd-card__body">' + badge +
+      '<h3 class="cd-card__name">' + item.name + '</h3>' +
+      '<p class="cd-card__desc">' + item.desc + '</p>' +
+      '</div>';
+
+    var actions;
+    if (item.sizes) {
+      actions = '<div class="cd-card__sizes">' +
+        makeAddBtn('M', item) +
+        makeAddBtn('G', item) +
+        '</div>';
+    } else {
+      actions = makeAddBtn(null, item);
+    }
+    return '<div class="cd-card">' + body + actions + '</div>';
+  }
+
+  /* ================================================================
+     INICIALIZAÇÃO
+     ================================================================ */
+  loadCart();
+  renderTabs();
+  renderProducts();
+  updateFab();
+
+})();
+</script>
+</body>
+</html>
